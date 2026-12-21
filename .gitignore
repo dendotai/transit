@@ -1,4 +1,24 @@
+# dependencies
 node_modules/
+bun.lockb
+
+# build outputs
 dist/
 out/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# misc
 .DS_Store
+*.pem
+.vscode/*
+!.vscode/settings.json
+
+# Claude Code worktree checkouts, throwaway, one per agent session
+.claude/worktrees/
