@@ -23,6 +23,8 @@ The repo needs [Bun](https://bun.sh) and the Node.js version in `.node-version`.
 - `bun run test:root`: runs the tests of the repo's own scripts.
 - `bun run githook:commit-msg <file>`, `bun run githook:pre-commit` and `bun run githook:pre-push`: what the git hooks run ([checks/githooks/README.md](checks/githooks/README.md)).
 
+Renovate opens a weekly PR with the dependency updates ([maintenance/updates/README.md](maintenance/updates/README.md)).
+
 ## Trademarks
 
 Transit is not made by or affiliated with Valve. Steam and Steam Deck are trademarks of Valve Corporation.

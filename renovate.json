@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":pinAllExceptPeerDependencies",
+    "helpers:pinGitHubActionDigests",
+    "group:all"
+  ],
+  "dependencyDashboard": false,
+  "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{notes}}}{{{controls}}}{{{changelogs}}}{{{configDescription}}}{{{footer}}}",
+  "minimumReleaseAge": "5 days",
+  "packageRules": [
+    {
+      "description": "Every package. The script moves each intermediate package in bun.lock and .github/bun.lock inside its range, because Renovate moves only the packages a package.json lists.",
+      "matchPackageNames": ["*"],
+      "postUpgradeTasks": {
+        "commands": ["bun maintenance/updates/update-intermediate-packages.mjs"],
+        "executionMode": "branch"
+      }
+    }
+  ]
+}

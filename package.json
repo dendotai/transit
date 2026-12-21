@@ -6,7 +6,7 @@
   "scripts": {
     "lint": "biome check .",
     "format": "biome format --write .",
-    "test:root": "bun test --parallel --timeout 20000 ./checks/",
+    "test:root": "bun test --parallel --timeout 20000 ./checks/ ./maintenance/",
     "prepare": "bun checks/githooks/install.mjs",
     "githook:commit-msg": "commitlint --edit",
     "githook:pre-commit": "bun run lint",
