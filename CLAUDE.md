@@ -28,6 +28,10 @@ A script stays only where no agent is there to run its step: a CI job, a schedul
 
 A new top-level directory with tests adds itself to the `test:root` script in `package.json`, or its tests never run.
 
+## Version pins
+
+A change that adds a version pin Renovate reads only through a `customManagers` rule, or moves or reshapes a line such a rule reads, updates `renovate.json` and `maintenance/updates/renovate-pins.json` in the same commit, because Renovate skips a pin it cannot find and reports no error. `maintenance/updates/check-renovate.test.mjs` fails when the two disagree. What else checks the pins is in `maintenance/updates/README.md`.
+
 ## Git hooks
 
 Never pass `--no-verify`: fix what the hook reports. A hook runs only a check that takes seconds. How the hook files are built and turned on is in `checks/githooks/README.md`.

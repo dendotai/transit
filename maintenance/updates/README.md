@@ -19,3 +19,23 @@ An update that needs a code change gets the fix as commits in the PR's own branc
 ## Declining an update
 
 Closing the weekly PR declines nothing: the next run opens it again. A rule in `renovate.json` that skips the version (`"matchPackageNames": ["<name>"], "allowedVersions": "!/^1\\.2\\.3$/"`) declines it; delete the rule once a newer release passes.
+
+## The check on each push
+
+On each push to `dev` and every Monday, [`.github/workflows/dependency-submission.yml`](../../.github/workflows/dependency-submission.yml) runs Renovate in extract-only mode, which lists every version pin and updates nothing. `check-renovate.mjs` compares the report with the repo:
+
+- **A `package.json` or a workflow Renovate skipped, or a pin in `renovate-pins.json` it no longer finds**, opens the `needs-human` issue "Renovate missed an expected version pin", or comments on the open one.
+- **A pin `renovate-pins.json` lacks** opens a PR that adds it (`open-pins-pr.mjs`). The list holds only the pins a `customManagers` rule in `renovate.json` reads; it is empty while there is no such rule.
+
+## Security advisories
+
+- **GitHub's Dependabot alerts:** GitHub's own parser reads `package.json` and workflows, not `bun.lock`, and raises no alert for an action pinned to a commit SHA. So the same workflow sends every pin, plus every package in each `bun.lock`, to the dependency graph as a snapshot (`build-dependency-snapshot.mjs`). A new snapshot replaces the last one, so a bumped pin closes its alert. A pin kind the script has no package URL for fails the job, so no pin drops out unseen. The submission needs Dependabot alerts turned on in the repo's settings.
+- **The signal:** the weekly Renovate run reads the alerts and opens a `[SECURITY]` update PR.
+
+### Version pins with no advisory source
+
+GitHub keeps no advisories for runner images (`ubuntu-26.04`) and Node (`.node-version`, `node-version`), so the snapshot leaves them out.
+
+### Advisory lists read weekly
+
+Each Monday, and on a run started with **Run workflow**, the workflow reads each list in `advisory-lists.json` (`check-advisory-lists.mjs`) and opens one `bug` issue per advisory that covers the pinned version, `p0` when critical and `p1` otherwise. An advisory that has an issue in any state gets no second one, so a closed issue is the decision on it. The list holds Bun (`packageManager` in `package.json`), because Bun publishes its advisories in its own repository, and GitHub's reviewed database holds none of them.
