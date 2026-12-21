@@ -1,0 +1,21 @@
+{
+  "name": "transit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test:root": "bun test --parallel --timeout 20000 ./checks/ ./maintenance/",
+    "prepare": "bun checks/githooks/install.mjs",
+    "githook:commit-msg": "commitlint --edit",
+    "githook:pre-commit": "bun run lint",
+    "githook:pre-push": "bun run test:root"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
+  },
+  "packageManager": "bun@1.4.5"
+}
