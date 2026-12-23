@@ -7,7 +7,7 @@ Renovate opens the update PRs. [`.github/workflows/renovate.yml`](../../.github/
 - Every dependency stays at an exact version, and every `uses:` keeps its full commit SHA with the version in a comment.
 - Every update, majors included, arrives in one PR a week (`group:all`), because separate PRs all change `package.json` and `bun.lock` and put each other in conflict.
 - Renovate proposes a version only once it is 5 days old (`minimumReleaseAge`), so malware scanners get time to flag a bad release. A `[SECURITY]` update skips the wait.
-- Every update PR runs `update-intermediate-packages.mjs`, which resolves `bun.lock` and `.github/bun.lock` again, so every intermediate package (one no `package.json` lists) moves to the newest version its parents' ranges allow, with the same 5-day wait. Without it a security fix for an intermediate package never arrives. The script reads the lock files through [`maintenance/patches/lock.mjs`](../patches/lock.mjs).
+- Every update PR runs `update-intermediate-packages.mjs`, which resolves `bun.lock` and `.github/bun.lock` again, so every intermediate package (one no `package.json` lists) moves to the newest version its parents' ranges allow, with the same 5-day wait. Without it a security fix for an intermediate package never arrives.
 - Renovate runs only the commands that `RENOVATE_ALLOWED_COMMANDS` in `renovate.yml` matches, so a new task command adds its pattern there.
 
 Renovate itself sits in `.github/package.json` with its own lock file, because it runs only in a workflow.
@@ -19,6 +19,10 @@ An update that needs a code change gets the fix as commits in the PR's own branc
 ## Declining an update
 
 Closing the weekly PR declines nothing: the next run opens it again. A rule in `renovate.json` that skips the version (`"matchPackageNames": ["<name>"], "allowedVersions": "!/^1\\.2\\.3$/"`) declines it; delete the rule once a newer release passes.
+
+## `bun.lock` is never edited by hand
+
+Deleting a line of `bun.lock` makes Bun ignore the whole file and resolve every package again, so a change meant for one package moves all of them. Bun changes the file: `bun add --exact <name>@<version>`, `bun remove <name>`, or `bun install` after an edit of a `package.json`.
 
 ## The check on each push
 
@@ -35,6 +39,8 @@ On each push to `dev` and every Monday, [`.github/workflows/dependency-submissio
 ### Version pins with no advisory source
 
 GitHub keeps no advisories for runner images (`ubuntu-26.04`) and Node (`.node-version`, `node-version`), so the snapshot leaves them out.
+
+A Python package goes in only with an exact pin (`==1.2.3`): the Python version, a range and an entry with no version are left out, and versions only in `uv.lock` are not sent. A requirement in a SwiftPM `Package.swift` or a `project.pbxproj` is not the version in use, so it is left out too.
 
 ### Advisory lists read weekly
 
