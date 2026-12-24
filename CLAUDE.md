@@ -18,6 +18,10 @@ A _why_ still has to clear that bar: if the reason is already evident from the c
 
 In a file in this repo, write each paragraph, list item, and comment point on one line, whoever writes it, Claude included; the editor soft-wraps, and no tool in this repo rewraps text. Line breaks go between paragraphs, list items, table rows, code blocks, separate comment points, and directive lines (`biome-ignore`, `@ts-expect-error`, JSDoc `@` tags).
 
+## Tests
+
+Unit tests of the scripts run 100% of the code: every line, function and branch. `bun run test:root` fails on a line no test runs, and `checks/tests/README.md` says what to do then. A test states a behaviour someone relies on, because a test that only runs the code hides that nothing checks it.
+
 ## Commands
 
 Document every `package.json` script in the nearest README: one concise line on what it does plus an example invocation (show both the with-args and no-args forms when both exist). Keep it short. Don't comment `package.json` itself: it is strict JSON.
@@ -26,7 +30,7 @@ A program a `package.json` script runs is a devDependency of the project at an e
 
 A script stays only where no agent is there to run its step: a CI job, a scheduled workflow, a git hook, a Claude Code hook, or a `package.json` lifecycle script (`prepare`) starts it. A step an agent runs in a chat is a line in the nearest README, run with commands that already exist, because a script costs upkeep, breaks on a case it never foresaw, and leads a later chat to follow the script and forget the step's goal.
 
-A new top-level directory with tests adds itself to the `test:root` script in `package.json`, or its tests never run.
+A new top-level directory with JavaScript adds itself to `DIRECTORIES` in the root `vitest.config.ts`, or its tests never run.
 
 ## Version pins
 
