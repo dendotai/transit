@@ -45,7 +45,7 @@ export function unitTests({
 }: Options = {}) {
   const exclude = [...NEVER_SOURCE, ...leftOut];
   return {
-    globalSetup: [join(import.meta.dirname, "one-temporary-directory.mjs")],
+    globalSetup: [join(import.meta.dirname, "one-temporary-directory.ts")],
     // A test that takes a second alone can pass the default of 5 seconds when other work shares the machine.
     testTimeout: 30_000,
     // By default the workspaces share one cache, and a run that empties it after an install fails the runs beside it.
