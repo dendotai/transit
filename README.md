@@ -20,7 +20,7 @@ The repo needs [Bun](https://bun.sh) and the Node.js version in `.node-version`.
 - `bun install`: installs the tools and turns on the git hooks, through the `prepare` script.
 - `bun run lint`: checks formatting and lint rules with Biome.
 - `bun run format`: fixes the formatting.
-- `bun run test:root`: runs the tests of the repo's own scripts.
+- `bun run test:root`: runs the tests of the repo's own scripts, and fails on code no test runs ([checks/tests/README.md](checks/tests/README.md)).
 - `bun run githook:commit-msg <file>`, `bun run githook:pre-commit` and `bun run githook:pre-push`: what the git hooks run ([checks/githooks/README.md](checks/githooks/README.md)).
 
 Renovate opens a weekly PR with the dependency updates, and `dependency-submission` sends every pinned version to GitHub, so a security advisory for one raises an alert ([maintenance/updates/README.md](maintenance/updates/README.md)).
