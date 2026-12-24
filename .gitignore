@@ -11,6 +11,9 @@ out/
 .env.*
 !.env.example
 
+# the console logs and page snapshots of the Playwright MCP
+.playwright-mcp/
+
 # logs
 *.log
 

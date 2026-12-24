@@ -31,6 +31,8 @@ On each push to `dev` and every Monday, [`.github/workflows/dependency-submissio
 - **A `package.json` or a workflow Renovate skipped, or a pin in `renovate-pins.json` it no longer finds**, opens the `needs-human` issue "Renovate missed an expected version pin", or comments on the open one.
 - **A pin `renovate-pins.json` lacks** opens a PR that adds it (`open-pins-pr.mjs`). The list holds only the pins a `customManagers` rule in `renovate.json` reads; it is empty while there is no such rule.
 
+A script that reads another tool's output (a report, a `--json` answer) fails with its own message on any other shape, and its tests include an empty and a partial answer, because the other tool can change its shape in any release.
+
 ## Security advisories
 
 - **GitHub's Dependabot alerts:** GitHub's own parser reads `package.json` and workflows, not `bun.lock`, and raises no alert for an action pinned to a commit SHA. So the same workflow sends every pin, plus every package in each `bun.lock`, to the dependency graph as a snapshot (`build-dependency-snapshot.mjs`). A new snapshot replaces the last one, so a bumped pin closes its alert. A pin kind the script has no package URL for fails the job, so no pin drops out unseen. The submission needs Dependabot alerts turned on in the repo's settings.
