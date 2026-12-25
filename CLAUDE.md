@@ -40,7 +40,7 @@ A change that adds a version pin Renovate reads only through a `customManagers` 
 
 In a fresh clone, run `bun install` before the first commit, because the `prepare` script turns the hooks on at install, and a commit before it is checked only in CI.
 
-Never pass `--no-verify`: fix what the hook reports. A hook runs only a check that takes seconds. How the hook files are built and turned on is in `checks/githooks/README.md`.
+Never pass `--no-verify`: fix what the hook reports. A hook runs only a check that takes seconds. How the hook files are built and turned on, and the Claude Code hook that checks a PR title, are in `checks/githooks/README.md`.
 
 ## Agent skills
 
