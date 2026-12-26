@@ -70,7 +70,7 @@ Issues live in this repo's GitHub Issues (`gh` CLI). See `docs/agents/issue-trac
 
 ### Triage labels
 
-The five canonical labels, plus the state labels that `.github/workflows/maintenance.yml` strips on close. See `docs/agents/triage-labels.md`.
+The five canonical labels, plus the state labels that `.github/workflows/maintenance.yml` strips on close, and `blocks-release`, which holds back a release. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
