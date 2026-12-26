@@ -8,6 +8,26 @@ A feature PR squashes into `dev`, and its title becomes the commit, so the title
 
 The product name is Transit. "Steam" and "Steam Deck" appear only in descriptions ("for Steam Deck"), never in a product, plugin or app name, because Valve owns those names.
 
+## Code layout
+
+These rules decide how code is grouped into modules and what guards a module's inside; implement, review and an architecture review judge code by them, so their judgements match. See [ADR 0002](docs/adr/0002-code-layout-and-file-names.md).
+
+- A module that fits in one file stays a file; what it does not export is its inside.
+- A module that spans several files is a directory whose `index.ts` is its interface. Outside the directory, a file imports only the directory's `index.ts`, never another file inside it.
+- A directory with no `index.ts` only groups files, and its files are imported one by one (`checks/tests/`, `maintenance/updates/`).
+- An import cycle is fixed at its misplaced edge, in this order: a function that sits in the wrong module moves to the module whose job it does; otherwise the caller that imports both passes it into the lower-level module; otherwise the module splits along its two concerns.
+- A test outside a module imports only its `index.ts`; a test of an inner part lives in the module's directory. A test that a test at the interface already covers is deleted.
+- An export added to an `index.ts` only so a test can reach it is a fault: the test moves into the directory.
+
+Lint fails on an import cycle, and on an import past the `index.ts` of a directory that `biome.json` names. A new directory with an `index.ts` gets its name there in the same change (`checks/lint/README.md`, "Imports").
+
+## File names
+
+Every file is kebab-case, `run-renovate.mjs`, and lint fails on another form ([ADR 0002](docs/adr/0002-code-layout-and-file-names.md)). Lint does not see a file in the wrong directory, or the name of a directory.
+
+- A helper stands in the file of its only user, and in a file of its own when several files use it.
+- A rename that changes only capitals is a `git mv`, because a Mac does not see it as a change.
+
 ## Comments
 
 A comment earns its place by adding something the code can't say itself — a _why_, a non-obvious constraint, a deliberate divergence. Before writing one, check whether it just restates the code or names what a type/identifier already makes clear; if so, the code reads better without it.
