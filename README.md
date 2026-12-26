@@ -18,8 +18,8 @@ Not built yet. The work is planned in this repo's issues.
 The repo needs [Bun](https://bun.sh) and the Node.js version in `.node-version`.
 
 - `bun install`: installs the tools and turns on the git hooks, through the `prepare` script.
-- `bun run lint`: checks formatting and lint rules with Biome, and fails on a warning too ([checks/lint/README.md](checks/lint/README.md)).
-- `bun run format`: fixes the formatting.
+- `bun run lint`: checks formatting and lint rules with Biome, then fails on a comment wrapped over several lines; a warning fails it too ([checks/lint/README.md](checks/lint/README.md)).
+- `bun run format`: fixes the formatting, and joins each comment wrapped over several lines.
 - `bun run test:root`: runs the tests of the repo's own scripts, and fails on code no test runs ([checks/tests/README.md](checks/tests/README.md)).
 - `bun run githook:commit-msg <file>`, `bun run githook:pre-commit` and `bun run githook:pre-push`: what the git hooks run ([checks/githooks/README.md](checks/githooks/README.md)).
 
