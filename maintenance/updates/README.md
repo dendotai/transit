@@ -10,7 +10,7 @@ The workflow starts Renovate through `run-renovate.mjs`, because Renovate itself
 - Every update, majors included, arrives in one PR a week (`group:all`), because separate PRs all change `package.json` and `bun.lock` and put each other in conflict.
 - Renovate proposes a version only once it is 5 days old (`minimumReleaseAge`), so malware scanners get time to flag a bad release. A `[SECURITY]` update skips the wait.
 - Every update PR runs `update-intermediate-packages.mjs`, which resolves `bun.lock` and `.github/bun.lock` again, so every intermediate package (one no `package.json` lists) moves to the newest version its parents' ranges allow, with the same 5-day wait. A package that every `package.json` lists at an exact version skips that wait, because Renovate already applied it. A listed range keeps the wait, because bun picks its version. Without the script a security fix for an intermediate package never arrives.
-- Every update PR that bumps `@biomejs/biome` also runs `bun install`, then `bunx biome check --write --linter-enabled=false .` with the new Biome, and Renovate commits each file it changes. A Biome release can format or sort the same code another way, and no code passes `lint` under both versions, so the new form has to come in the PR that bumps Biome. A new lint rule that reports at error level still fails the PR, because its fix is a code decision; it gets a commit by hand ("An update PR with hand commits" below).
+- Every update PR that bumps `@biomejs/biome` also runs `bun install`, then `bunx biome check --write --linter-enabled=false .` with the new Biome, and Renovate commits each file it changes. A Biome release can format or sort the same code another way, and no code passes `lint` under both versions, so the new form has to come in the PR that bumps Biome. A new lint rule that reports an error or a warning still fails the PR, because its fix is a code decision; it gets a commit by hand ("An update PR with hand commits" below).
 - An update PR's description holds the table of updates, Renovate's warnings and notes, the rebase/retry checkbox, and the release notes, in that order (`prBodyTemplate`). The checkbox comes before the release notes, because Renovate cuts a description at 50,000 characters, and a cut inside a code block of the release notes leaves the box unreachable. Renovate's configuration section and footer are left out, because they say the same in every PR.
 - Renovate runs only the commands that `RENOVATE_ALLOWED_COMMANDS` in `renovate.yml` matches, so a new task command adds its pattern there.
 
@@ -31,7 +31,7 @@ No rule names a package or a version, so a pair that starts to fit needs no edit
 
 ## An update PR with hand commits
 
-An update that needs a code change gets the fix as commits in the PR's own branch, and Renovate then leaves the branch as it is. Never tick the checkbox on such a PR: the tick throws the hand commits away.
+An update that needs a code change gets the fix as commits in the PR's own branch, and Renovate then leaves the branch as it is. Never tick the checkbox on such a PR: the tick throws the hand commits away. A new Biome version can bring a lint rule that fails the PR: the fix goes into that same PR, as a change to the code, a line muted with a reason ([checks/lint/README.md](../../checks/lint/README.md)), or the rule turned off in `biome.json`.
 
 ## Declining an update
 

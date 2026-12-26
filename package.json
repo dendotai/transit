@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "biome check .",
-    "format": "biome format --write .",
+    "lint": "biome check --error-on-warnings . && bun checks/lint/wrapped-comments.mjs",
+    "format": "biome format --write . && bun checks/lint/wrapped-comments.mjs --write",
     "test:root": "vitest run --coverage",
     "prepare": "bun checks/githooks/install.mjs",
     "githook:commit-msg": "commitlint --edit",
@@ -17,6 +17,7 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@vitest/coverage-v8": "5.1.2",
+    "oxc-parser": "0.163.0",
     "semver": "7.8.6",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
