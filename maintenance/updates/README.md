@@ -2,7 +2,7 @@
 
 Renovate opens the update PRs. [`.github/workflows/renovate.yml`](../../.github/workflows/renovate.yml) runs it every Monday at 03:17 UTC, and **Run workflow** on the workflow's page in the Actions tab starts a run at any time. A tick of the checkbox "If you want to rebase/retry this PR, check this box" in an update PR starts a run too. It runs as a GitHub App, from the repository variable `RENOVATE_CLIENT_ID` and the repository secret `RENOVATE_PRIVATE_KEY`: a PR opened with `GITHUB_TOKEN` starts no workflow, so its checks would never run. Nothing merges unattended.
 
-The workflow starts Renovate through `run-renovate.mjs`, because Renovate itself ends green when it could not update a PR. The script reads Renovate's report and ends red when a branch in it has the result `error`. Renovate's warnings do not turn a run red, because most good runs have some. To read a failed run at Renovate's debug level, use **Re-run jobs** → **Enable debug logging** on the run's page.
+The workflow starts Renovate through `run-renovate.mjs`, because Renovate itself ends green when it could not update a PR. The script reads Renovate's report and ends red when a branch in it has the result `error`, or when Renovate stopped before any PR, such as on an invalid `renovate.json` (`exitCodeForErrors`). Renovate's warnings do not turn a run red, because most good runs have some. To read a failed run at Renovate's debug level, use **Re-run jobs** → **Enable debug logging** on the run's page.
 
 [`renovate.json`](../../renovate.json) holds the rules:
 
